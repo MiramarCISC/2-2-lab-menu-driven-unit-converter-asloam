@@ -3,54 +3,58 @@
 
 using namespace std;
 
+// Return centimeters (converted from inches)
 double inchesToCentimeters(double inches) {
-    // TODO: return inches converted to centimeters.
-    return 0.0;
+    return inches * CENTIMETERS_PER_INCH;
 }
 
+// Returns inches (converted from centimeters)
 double centimetersToInches(double centimeters) {
-    // TODO: return centimeters converted to inches.
-    return 0.0;
+    return centimeters / CENTIMETERS_PER_INCH;
 }
 
+// Returns kilograms (converted from pounds)
 double poundsToKilograms(double pounds) {
-    // TODO: return pounds converted to kilograms.
-    return 0.0;
+    return pounds / POUNDS_PER_KILOGRAM;
 }
 
+// Returns pounds (converted from kilograms)
 double kilogramsToPounds(double kilograms) {
-    // TODO: return kilograms converted to pounds.
-    return 0.0;
+    return kilograms * POUNDS_PER_KILOGRAM;
 }
 
+// Returns degrees celsius (coverted from fahrenheit)
 double fahrenheitToCelsius(double fahrenheit) {
-    // TODO: return Fahrenheit converted to Celsius.
-    return 0.0;
+    return (fahrenheit - 32.0) * (5.0 / 9.0);
 }
 
+// Returns degrees fahrenheit (converted from celsius)
 double celsiusToFahrenheit(double celsius) {
-    // TODO: return Celsius converted to Fahrenheit.
-    return 0.0;
+    return (celsius * (9.0 / 5.0)) + 32.0;
 }
 
+// Returns true if the menu choice is valid
+// Valid choices are between EXIT_CHOICE and CELSIUS_TO_FAHRENHEIT
 bool isValidMenuChoice(int choice) {
-    // TODO: return true when choice is between EXIT_CHOICE and CELSIUS_TO_FAHRENHEIT.
-    return false;
+    return choice >= EXIT_CHOICE && choice <= CELSIUS_TO_FAHRENHEIT;
 }
 
+// Returns true if the choice may not use negative values
+// Length and weight conversions cannot use negative values
 bool requiresNonNegativeValue(int choice) {
-    // Length and weight conversions cannot use negative values.
-    // Temperature conversions may use negative values.
-    // TODO: return true for choices 1 through 4.
-    return false;
+    return choice >= INCHES_TO_CENTIMETERS && choice <= KILOGRAMS_TO_POUNDS;
 }
 
+// Returns true if the input value is valid
 bool isValidValueForChoice(int choice, double value) {
-    // TODO:
-    // 1. Invalid menu choices should return false.
-    // 2. Length and weight conversions should reject negative values.
-    // 3. Temperature conversions should allow negative values.
-    return false;
+    if (!isValidMenuChoice(choice)) {
+        return false;
+    }
+
+    if (requiresNonNegativeValue(choice)) {
+        return value >= 0; // Length and weight conversions must be 0 or higher
+    }
+    return true; // Temperature conversions accept any value
 }
 
 void printMenu() {
