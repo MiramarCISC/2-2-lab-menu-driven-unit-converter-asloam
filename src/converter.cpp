@@ -36,13 +36,27 @@ double celsiusToFahrenheit(double celsius) {
 // Returns true if the menu choice is valid
 // Valid choices are between EXIT_CHOICE and CELSIUS_TO_FAHRENHEIT
 bool isValidMenuChoice(int choice) {
-    return choice >= EXIT_CHOICE && choice <= CELSIUS_TO_FAHRENHEIT;
+if((choice >= EXIT_CHOICE) && (choice <= CELSIUS_TO_FAHRENHEIT))
+{
+    return true;
+}
+else
+{
+    return false;
+}
 }
 
 // Returns true if the choice may not use negative values
 // Length and weight conversions cannot use negative values
 bool requiresNonNegativeValue(int choice) {
-    return choice >= INCHES_TO_CENTIMETERS && choice <= KILOGRAMS_TO_POUNDS;
+if(choice >= INCHES_TO_CENTIMETERS && choice <= KILOGRAMS_TO_POUNDS)
+{
+    return true;
+}
+else
+{
+    return false;
+}
 }
 
 // Returns true if the input value is valid
